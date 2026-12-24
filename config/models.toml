@@ -1,0 +1,52 @@
+# Which model handles which task. Edit and restart the API to apply.
+#
+# est_cost_usd is only used for the pre-call budget check until the app has
+# real history for that task; after that it uses the average of actual calls.
+
+# How model calls are made:
+#   "claude_code"  through the Claude Code CLI, on the account it is signed in to.
+#                  Not billed per call; counts against that plan's usage limits.
+#   "api"          through the Anthropic API with ANTHROPIC_API_KEY from .env.
+#                  Billed per token, capped by default_monthly_budget_usd.
+backend = "claude_code"
+
+# Applies to the "api" backend only.
+default_monthly_budget_usd = 5.0
+
+[tasks.decision_report]
+model = "claude-fable-5-2"
+effort = "high"
+max_tokens = 32000
+est_cost_usd = 0.60
+
+[tasks.education]
+model = "claude-sonnet-5-5"
+effort = "low"
+max_tokens = 16000
+est_cost_usd = 0.04
+
+# USD per million tokens. Anthropic first-party rates as of 2026-11-03.
+# Re-check when you change models. Models not listed here are costed at the
+# rate of the model that was requested, and the call is marked approximate.
+[pricing."claude-fable-5-2"]
+input = 8.0
+output = 40.0
+cache_read = 0.20
+
+[pricing."claude-opus-5-5"]
+input = 4.0
+output = 20.0
+cache_read = 0.20
+
+[pricing."claude-sonnet-5-5"]
+input = 2.0
+output = 10.0
+cache_read = 0.10
+
+[pricing."claude-opus-4-8"]
+input = 5.0
+output = 25.0
+
+[pricing."claude-sonnet-5"]
+input = 2.0
+output = 10.0

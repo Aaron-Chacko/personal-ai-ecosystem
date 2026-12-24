@@ -1,0 +1,50 @@
+# Indian tax treatment by instrument type, for resident individuals.
+#
+# These are reference notes for research, not tax advice. They were checked on
+# the date below against secondary sources (tax and fund-house explainers),
+# NOT against the text of the Finance Act. Re-verify after every Union Budget
+# and before acting on anything tax-sensitive.
+
+[meta]
+tax_year = "FY 2026-27"
+verified_on = "2026-11-14"
+basis = "Secondary sources (tax explainers); not checked against the Finance Act text"
+note = "Budget 2026 reportedly left personal slabs and capital-gains rates unchanged from the July 2024 revision."
+
+[rules.interest]
+label = "Interest income"
+summary = "Interest is added to your income and taxed at your slab rate. Banks deduct TDS once yearly interest crosses a threshold."
+verify = "Current TDS threshold for bank interest."
+
+[rules.equity]
+label = "Listed shares and equity-oriented funds"
+summary = "Held 12 months or less: short-term gains taxed at 20%. Held longer: long-term gains taxed at 12.5% on the amount above Rs 1.25 lakh per year. No indexation. Each SIP instalment has its own 12-month clock."
+verify = "Rates and the Rs 1.25 lakh exemption."
+
+[rules.debt_fund]
+label = "Debt mutual funds"
+summary = "Units bought on or after 1 April 2023: gains are taxed at your slab rate however long you hold. Older units follow earlier rules."
+verify = "Treatment of units bought before 1 April 2023."
+
+[rules.gold]
+label = "Gold ETFs and gold funds"
+summary = "Listed gold ETFs: slab rate if held 12 months or less, 12.5% if held longer. Gold fund-of-funds are reported to need a longer holding period (24 months) for the 12.5% rate."
+verify = "Sources disagree on the holding period; confirm 12 vs 24 months for the specific product."
+
+[rules.gsec]
+label = "Government securities and Treasury Bills"
+summary = "Coupon interest is taxed at slab rate. T-Bills pay no coupon; the gain at maturity is taxed at slab rate."
+verify = "Capital-gains treatment if a dated G-Sec is sold before maturity."
+
+[rules.ppf]
+label = "Public Provident Fund"
+summary = "Interest and maturity proceeds are tax-free. The contribution deduction applies only under the old tax regime."
+verify = "Current PPF interest rate (reset quarterly by the government)."
+
+[rules.international]
+label = "International funds"
+summary = "Most India-domiciled international funds are not equity-oriented for tax purposes; treatment depends on purchase date and structure."
+verify = "Tax treatment of the specific fund; whether it is open for new investment."
+
+[context]
+low_income_note = "The new regime's Section 87A rebate reportedly makes income up to Rs 12 lakh tax-free, but it does not cover special-rate capital gains (20% short-term, 12.5% long-term on equity). If total income is below the basic exemption limit, the unused part can usually be set against such gains. Confirm with a tax professional before relying on this."
